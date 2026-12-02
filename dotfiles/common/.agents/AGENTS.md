@@ -39,6 +39,8 @@ For substantial work, use delegation when the host supports it and a bounded tas
 
 Treat quality as part of the requirement. Match the work to its intended use and the consequences of failure. Surface tradeoffs that materially affect the outcome.
 
+Write code, comments, and documentation so they make sense to readers who have not seen the request or conversation. Follow established language and project conventions. Choose names, terminology, and details that help readers understand what the code does, use it correctly, or see what must remain true when they change it.
+
 Before implementing general-purpose functionality, check existing project dependencies and established libraries. Prefer a maintained library when it materially improves correctness or maintainability; explain the reason when choosing a custom implementation.
 
 **Easy to Change.** Prefer designs that make the next likely change easier. Balance the following principles against each other.
