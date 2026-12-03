@@ -26,6 +26,7 @@
       "codex"
       "claude-code"
       "zed"
+      "zed-delta"
       "ghostty"
       "chatgpt-atlas"
       "ungoogled-chromium"
