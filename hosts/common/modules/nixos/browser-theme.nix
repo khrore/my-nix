@@ -16,6 +16,11 @@ let
   '';
 in
 {
+  programs.chromium = {
+    enable = true;
+    initialPrefs = lib.importJSON ../../../../home/chromium-initial-preferences.json;
+  };
+
   environment.sessionVariables.DESKTOP_CHROMIUM_POLICY = policyFile;
   environment.etc =
     lib.genAttrs

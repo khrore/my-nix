@@ -14,11 +14,17 @@ def apply_theme(config):
     path = Path(config.settings["settings"]).expanduser()
     if not path.exists():
         return
-    metadata = json.loads((config.theme / "apps.json").read_text())
-    source = config.theme / "zed.json"
-    if not source.exists():
-        # Nix extracts this from the same pinned source as the installed Zed.
-        source = config.root / "default/zed-gruvbox.json"
+    palette = config.theme
+    if not (palette / "zed.json").is_file():
+        # Earlier Gruvbox selections were cached before the theme was vendored.
+        theme_name = palette.parent / "theme.name"
+        if not theme_name.is_file() or theme_name.read_text().strip() != "gruvbox":
+            return
+        palette = config.root / "themes/gruvbox"
+    source = palette / "zed.json"
+    if not source.is_file():
+        return
+    metadata = json.loads((palette / "apps.json").read_text())
     family = json.loads(source.read_text())
     selected = next(
         (theme for theme in family["themes"] if theme["name"] == metadata["zed"]), None

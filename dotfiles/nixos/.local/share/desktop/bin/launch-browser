@@ -1,10 +1,8 @@
 #!/bin/bash
 
-# Launch Zen, using its private-window flag when requested.
-
-if [[ $1 == --private ]]; then
+if [[ ${1:-} == --private ]]; then
   shift
-  exec setsid uwsm-app -- zen --private-window "$@"
+  set -- --incognito "$@"
 fi
 
-exec setsid uwsm-app -- zen "$@"
+exec setsid uwsm-app -- chromium "$@"

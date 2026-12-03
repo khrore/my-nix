@@ -39,6 +39,11 @@
         },
         {
           "paths": [
+            "/home/khrore/work/contracts"
+          ]
+        },
+        {
+          "paths": [
             "/home/khrore/work/defender"
           ]
         }

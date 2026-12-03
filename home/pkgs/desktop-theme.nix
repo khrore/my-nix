@@ -89,7 +89,7 @@ let
     }:$HOME/.nix-profile/bin:/etc/profiles/per-user/${config.home.username}/bin:/usr/bin:/bin:/usr/sbin:/sbin"
     case "''${1:-}" in
       terminal) exec /usr/bin/open -a Ghostty ;;
-      browser) exec /usr/bin/open -a Zen ;;
+      browser) exec /usr/bin/open -b io.ungoogled-software.ungoogled-chromium ;;
       editor) exec /usr/bin/open -a Zed ;;
       music) exec /usr/bin/open -a Spotify ;;
       notes) exec /usr/bin/open -a Obsidian ;;
@@ -100,12 +100,18 @@ let
       *) echo "Unknown desktop action: ''${1:-}" >&2; exit 1 ;;
     esac
   '';
-  zedGruvbox = pkgs.runCommand "zed-gruvbox-dark.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
-    jq '.themes |= map(select(.name == "Gruvbox Dark"))' \
-      ${pkgs.zed-editor.src}/assets/themes/gruvbox/gruvbox.json > "$out"
-  '';
+  gruvboxZed = lib.importJSON ../../dotfiles/common/.local/share/desktop/themes/gruvbox/zed.json;
+  zedThemeSeed = pkgs.writeText "zed-desktop.json" (
+    builtins.toJSON (
+      gruvboxZed
+      // {
+        name = "Desktop";
+        themes = map (theme: theme // { name = "Desktop"; }) gruvboxZed.themes;
+      }
+    )
+  );
   themeSeeds = {
-    ".config/zed/themes/desktop.json" = ../theme-defaults/zed.json;
+    ".config/zed/themes/desktop.json" = zedThemeSeed;
     ".config/zellij/themes/desktop.kdl" = ../theme-defaults/zellij.kdl;
     ".config/yazi/flavors/desktop.yazi/flavor.toml" = ../theme-defaults/yazi.toml;
     ".config/yazi/flavors/desktop.yazi/tmtheme.xml" = ../theme-defaults/yazi.tmtheme;
@@ -124,7 +130,6 @@ lib.mkIf isDisplay {
   home.file.".local/bin/mac-desktop" = lib.mkIf isDarwin {
     source = "${desktopLauncher}/bin/mac-desktop";
   };
-  xdg.dataFile."desktop/default/zed-gruvbox.json".source = zedGruvbox;
 
   # Mutable generated themes are seeded once, never owned by the dotfile linker.
   home.activation.seedDesktopThemes = lib.hm.dag.entryAfter [ "linkDotfiles" ] (

@@ -186,7 +186,7 @@ Command shortcuts stay available to applications. Desktop shortcuts use Option:
 | Option-Slash/Comma                    | Tiles/accordion layout                 |
 | Option-R                              | Reload AeroSpace configuration         |
 | Option-Return                         | Open Ghostty                           |
-| Option-Shift-Return or Option-Shift-B | Open Zen                               |
+| Option-Shift-Return or Option-Shift-B | Open Ungoogled Chromium                |
 | Option-Shift-F                        | Open Yazi in a new Ghostty instance    |
 | Option-Shift-N/M/O                    | Open Zed/Spotify/Obsidian              |
 | Option-Shift-Slash                    | Open Bitwarden                         |
@@ -222,8 +222,10 @@ without wallpapers leaves the current wallpaper unchanged. macOS window chrome
 keeps its native styling. Browser, Telegram, Obsidian, VS Code, and toolkit
 theme integrations remain Linux-only for this update.
 
-Zed watches its named theme, Neovim watches the selected theme, and Yazi receives
-a reload event. Terminal and btop reloads use their configuration reload signals.
+Zed watches the Desktop theme, which follows the selected palette and uses
+Zed's upstream Gruvbox Dark colors for Gruvbox. Neovim watches the selected
+theme, and Yazi receives a reload event. Terminal and btop use their
+configuration reload signals.
 If a focused Ghostty window keeps its previous colors, press Command-R. Zellij
 may require reopening an existing session to display the new palette. Codex
 settings are saved while preserving unrelated settings and respecting
