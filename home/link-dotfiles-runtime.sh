@@ -173,7 +173,8 @@ link_dotfiles_runtime() {
 			sources["$target_rel"]="$file"
 			current_targets["$target_rel"]=1
 		done < <(
-			find "$source_dir" \( -type f -o \( -type l -name "AGENTS.md" \) \) \
+			find "$source_dir" \
+				\( -type f -o \( -type l \( -name "AGENTS.md" -o -name "CLAUDE.md" \) \) \) \
 				! -name ".gitkeep" ! -path "$source_dir/.agents/skills/*" -print0
 		)
 
