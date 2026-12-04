@@ -9,7 +9,7 @@ export PATH=$HOME/.local/bin:$DESKTOP_ROOT/bin:$PATH
 source ~/.config/uwsm/default
 
 # Proxy for UWSM-managed applications.
-export HTTP_PROXY="http://127.0.0.1:2080"
+export HTTP_PROXY="http://127.0.0.1:10808"
 export HTTPS_PROXY="$HTTP_PROXY"
 export NO_PROXY="localhost,127.0.0.1,::1"
 
