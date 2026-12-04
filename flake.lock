@@ -66,11 +66,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796249572,
-        "narHash": "sha256-A6moVBd9Ec9NOZTojBRsazAi5RElYN6V6JR4SvKGLu8=",
+        "lastModified": 1796307246,
+        "narHash": "sha256-BrsdAurEd6kbknLG8ecNAEISlz7XN1z3w9MQIruJ5Oo=",
         "owner": "zed-industries",
         "repo": "delta-nix",
-        "rev": "464395c649eca978c07f0e57f4b9a563c76dce64",
+        "rev": "ee3546d35832e731d12c5fa0ab950aa46d4c3811",
         "type": "github"
       },
       "original": {
@@ -125,11 +125,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796271879,
-        "narHash": "sha256-6Z1TGu7XPMSZEXnRZM9VyoWw6y3qiJp6RNUXbZVXj48=",
+        "lastModified": 1796309565,
+        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2804134ce5809d705ea299e4f98ad4552b065788",
+        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
         "type": "github"
       },
       "original": {
