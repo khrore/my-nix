@@ -7,4 +7,9 @@
     ./streaming.nix
     ./zapret.nix
   ];
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
 }
