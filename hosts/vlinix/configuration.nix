@@ -19,6 +19,8 @@
     ./orbstack.nix
     # Forward 127.0.0.1:10808 to the Mac's proxy.
     ./proxy-forward.nix
+    # Headless Secret Service for keyring-backed app secrets.
+    ./keyring.nix
   ];
 
   users.users.khrore = {
