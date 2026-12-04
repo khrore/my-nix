@@ -17,6 +17,8 @@
     ./incus.nix
     # Include the OrbStack-specific configuration.
     ./orbstack.nix
+    # Forward 127.0.0.1:10808 to the Mac's proxy.
+    ./proxy-forward.nix
   ];
 
   users.users.khrore = {
