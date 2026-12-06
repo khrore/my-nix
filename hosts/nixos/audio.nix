@@ -18,6 +18,8 @@ in
 {
   environment.systemPackages = [ pkgs.pipewire.jack ];
 
+  users.users.${username}.extraGroups = [ "pipewire" ];
+
   home-manager.users.${username}.xdg.dataFile."applications/${ardourCommand}.desktop".source =
     ardourLauncher;
 }
