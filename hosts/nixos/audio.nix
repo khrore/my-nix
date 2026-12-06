@@ -16,7 +16,10 @@ let
   '';
 in
 {
-  environment.systemPackages = [ pkgs.pipewire.jack ];
+  environment.systemPackages = [
+    pkgs.pipewire.jack
+    pkgs.guitarix
+  ];
 
   users.users.${username}.extraGroups = [ "pipewire" ];
 
