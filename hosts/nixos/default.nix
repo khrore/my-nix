@@ -1,11 +1,12 @@
 {
   pkgs,
+  pkgs-unstable,
   username,
   ...
 }:
 
 let
-  ardour = pkgs.ardour;
+  ardour = pkgs-unstable.ardour;
   ardourCommand = ardour.meta.mainProgram;
   ardourLauncher = pkgs.runCommand "${ardourCommand}.desktop" { } ''
     substitute "${ardour}/share/applications/${ardourCommand}.desktop" "$out" \
@@ -26,10 +27,8 @@ in
 
   environment.systemPackages = [ pkgs.pipewire.jack ];
 
-  home-manager.users.${username} = {
-    home.packages = [ ardour ];
-    xdg.dataFile."applications/${ardourCommand}.desktop".source = ardourLauncher;
-  };
+  home-manager.users.${username}.xdg.dataFile."applications/${ardourCommand}.desktop".source =
+    ardourLauncher;
 
   programs.appimage = {
     enable = true;
