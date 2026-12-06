@@ -35,6 +35,9 @@ let
       qbittorrent
       vesktop
       telegram-desktop
+
+      # Music
+      ardour
     ];
 
   linuxFlakePkgs = lib.optionals (mylib.isLinux system && isDisplay) [
