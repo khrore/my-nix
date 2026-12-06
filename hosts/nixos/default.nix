@@ -1,3 +1,5 @@
+{ pkgs, ... }:
+
 {
   imports = [
     ../common/default.nix
@@ -7,6 +9,8 @@
     ./streaming.nix
     ./zapret.nix
   ];
+
+  environment.systemPackages = [ pkgs.pipewire.jack ];
 
   programs.appimage = {
     enable = true;
