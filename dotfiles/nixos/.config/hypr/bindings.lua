@@ -33,3 +33,7 @@ hl.bind(
 )
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("uwsm-app -- typora --enable-wayland-ime"), { description = "Typora" })
 hl.bind("SUPER + SHIFT + slash", hl.dsp.exec_cmd("uwsm-app -- bitwarden"), { description = "Passwords" })
+
+-- Mouse bindings
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true, description = "Move window with mouse" })
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window with mouse" })
