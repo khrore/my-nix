@@ -35,6 +35,10 @@ For substantial work, use delegation when the host supports it and a bounded tas
 - Turn each applicable requirement into a concrete implementation constraint or validation step. In the handoff, give the standard and edition, the clause if verified, the evidence, and any gaps.
 - Use the official text or a project-approved copy for clause-level claims. If only a summary is available, state what you could verify. When formal conformance is required, confirm the scope and expected evidence before claiming it.
 
+## Specification-Driven Development
+
+Define expected behavior, acceptance criteria, and any shared interface contracts before implementation. Where practical, enforce requirements, policies, and architectural boundaries with reproducible automated checks.
+
 ## Implementation Principles
 
 Treat quality as part of the requirement. Match the work to its intended use and the consequences of failure. Surface tradeoffs that materially affect the outcome.
@@ -58,6 +62,7 @@ Before implementing general-purpose functionality, check existing project depend
 - Keep README concise: project purpose, essential usage, and non-obvious constraints. Do not add directory trees, file inventories, implementation walkthroughs, or task summaries unless explicitly requested.
 - Do not modify AGENTS.md or other agent-instruction files unless explicitly requested.
 - Add code comments only to explain non-obvious reasons and constraints.
+- **Diagrams as Code.** Use text-based diagrams in explanations and documentation when they improve understanding over prose alone. Prefer Mermaid unless the project specifies another format. Keep diagrams focused and derive them from authoritative sources where practical.
 
 ## Git Commits
 
