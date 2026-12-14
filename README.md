@@ -5,6 +5,8 @@ desktops, and shared developer tools.
 
 **Hyprland on Linux · AeroSpace on macOS · One flake for multiple machines**
 
+[![Gruvbox on NixOS with Waybar, Neovim editing flake.nix, and Fastfetch in Ghostty](./screenshots/desktop.webp)](./screenshots/desktop.webp)
+
 Nix manages system settings and packages. Home Manager installs the user
 environment and links dotfiles from this checkout, so you can edit them directly
 and relink them without rebuilding the system.
@@ -25,6 +27,42 @@ and relink them without rebuilding the system.
 
 ## Themes
 
+All six themes are shown on NixOS with Hyprland. Open a screenshot for a
+full-size view.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="./screenshots/gruvbox.webp"><img src="./screenshots/gruvbox.webp" alt="Package tree and btop beside a basket of flowers"></a>
+      <strong>Gruvbox</strong>
+    </td>
+    <td align="center" width="50%">
+      <a href="./screenshots/kanagawa.webp"><img src="./screenshots/kanagawa.webp" alt="Fastfetch beside the Great Wave"></a>
+      <strong>Kanagawa</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="./screenshots/nord.webp"><img src="./screenshots/nord.webp" alt="Theme commands in Ghostty against a starry sky"></a>
+      <strong>Nord</strong>
+    </td>
+    <td align="center" width="50%">
+      <a href="./screenshots/everforest.webp"><img src="./screenshots/everforest.webp" alt="Walker menu over misty treetops"></a>
+      <strong>Everforest</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="./screenshots/catppuccin.webp"><img src="./screenshots/catppuccin.webp" alt="Yazi previewing the Catppuccin palette"></a>
+      <strong>Catppuccin</strong>
+    </td>
+    <td align="center" width="50%">
+      <a href="./screenshots/tokyo-night.webp"><img src="./screenshots/tokyo-night.webp" alt="Neovim editing the Tokyo Night palette beside a rocket launch"></a>
+      <strong>Tokyo Night</strong>
+    </td>
+  </tr>
+</table>
+
 The shared theme commands work on Linux and macOS once the environment is installed:
 
 ```bash
@@ -36,9 +74,7 @@ theme-bg-next
 theme-bg-set /absolute/path/to/image.jpg
 ```
 
-Available palettes are **Gruvbox**, **Kanagawa**, **Nord**, **Everforest**,
-**Catppuccin**, and **Tokyo Night**. On macOS, `theme-pick` opens a native
-selector; cancelling leaves the theme unchanged.
+On macOS, `theme-pick` opens a native selector; cancelling leaves the theme unchanged.
 
 ## Explore the config
 
