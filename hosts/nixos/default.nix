@@ -1,3 +1,5 @@
+{ lib, ... }:
+
 {
   imports = [
     ../common/default.nix
@@ -8,6 +10,9 @@
     ./streaming.nix
     ./zapret.nix
   ];
+
+  # Override the generated hardware profile while keeping nvidiaPackages.latest.
+  hardware.nvidia.open = lib.mkForce false;
 
   programs.appimage = {
     enable = true;
