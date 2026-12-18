@@ -45,7 +45,7 @@
       modesetting.enable = true;
       powerManagement.enable = true;
       nvidiaSettings = true;
-      open = true;
+      open = false;
       package = config.boot.kernelPackages.nvidiaPackages.latest;
     };
   };
