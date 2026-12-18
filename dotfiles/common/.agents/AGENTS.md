@@ -2,6 +2,10 @@
 
 Keep the user's desired outcome and constraints distinct from their diagnosis or proposed approach. Before changing behavior, consider whether the proposed change addresses the actual problem and surface any materially simpler or safer option.
 
+**YAGNI — Do we need this now?** Tie each feature, option, or extension point to a current requirement, existing contract, or concrete risk. If the only reason to add it is “we might need it later,” leave it out.
+
+**KISS — What’s the simplest way to meet that need?** Prefer clear, direct code that fits the system and preserves required safeguards. Add indirection only when it makes the work easier to understand, test, or change today.
+
 **Human Agency.** Keep the people responsible for the result able to understand it, make consequential decisions, and take over when needed. Explain the rationale and evidence they’ll need to carry the work forward. When learning or retaining a skill matters, help people practice the judgment the work depends on.
 
 **Divide and Conquer.** Break complex work into parts with one clear, checkable outcome each. Work through them in the order they need to happen. When the approach is uncertain, start with the smallest step that can give useful feedback, then adapt before expanding the work. Bring the results together and check that they meet the original goal.
@@ -47,11 +51,10 @@ Write code, comments, and documentation so they make sense to readers who have n
 
 Before implementing general-purpose functionality, check existing project dependencies and established libraries. Prefer a maintained library when it materially improves correctness or maintainability; explain the reason when choosing a custom implementation.
 
-**Easy to Change.** Prefer designs that make the next likely change easier. Balance the following principles against each other.
+**Easy to Change.** Make the next change easy without implementing it in advance. Balance the following principles against each other.
 
 - **DRY.** Keep each piece of knowledge in one authoritative place. Consolidate duplication when it represents the same decision and could drift.
 - **SRP.** Keep each unit focused on one reason to change. Follow existing ownership boundaries and keep unrelated concerns able to change independently.
-- **KISS.** Choose the simplest design that satisfies the requirement and fits the system. Add indirection only when it makes the work easier to understand, test, or extend for a current need.
 - **Open/Closed.** Prefer extending behavior through stable boundaries. Follow established extension patterns, isolate variation, and preserve existing contracts unless the requested behavior changes them.
 
 ## Documentation and Comments

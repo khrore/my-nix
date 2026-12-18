@@ -34,21 +34,37 @@ Names, defaults, flags, config keys, syntax, or side effects violate local expec
 
 ## Pressure Example
 
-```ts
-// Users expect this to only report differences.
-runTool(["format", "--check"]); // rewrites files and exits 0
+```rust
+fn run_format(flag: &str, path: &Path) -> io::Result<ExitCode> {
+    match flag {
+        "--check" | "--write" => {
+            format_in_place(path)?;
+            Ok(ExitCode::SUCCESS)
+        }
+        _ => Err(io::ErrorKind::InvalidInput.into()),
+    }
+}
 ```
 
 ## Possible Refactoring
 
-```ts
-runTool(["format", "--check"]); // read-only, nonzero on differences
-runTool(["format", "--write"]); // explicit mutation
+```rust
+fn run_format(flag: &str, path: &Path) -> io::Result<ExitCode> {
+    match flag {
+        "--check" if !is_formatted(path)? => Ok(ExitCode::FAILURE),
+        "--check" => Ok(ExitCode::SUCCESS),
+        "--write" => {
+            format_in_place(path)?;
+            Ok(ExitCode::SUCCESS)
+        }
+        _ => Err(io::ErrorKind::InvalidInput.into()),
+    }
+}
 ```
 
 ## Tests
 
-- `--check` leaves files unchanged.
+- `--check` leaves files unchanged and returns a nonzero exit code on differences.
 - `--write` changes files when formatting is needed.
 - Help text documents the distinction.
 

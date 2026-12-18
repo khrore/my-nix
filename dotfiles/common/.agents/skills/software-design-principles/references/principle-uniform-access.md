@@ -33,19 +33,27 @@ Callers must care whether a value is stored, computed, fetched, generated, or ca
 
 ## Pressure Example
 
-```ts
-const timeout = config.timeoutMs;
-const retries = config.getRetryPolicy().maxRetries;
-const region = await configStore.fetchRegion();
+```rust
+async fn connect(config: &Config, store: &ConfigStore) -> Result<Client, ConfigError> {
+    let timeout = config.timeout;
+    let retries = config.retry_policy().max_retries;
+    let region = store.fetch_region().await?;
+    Ok(Client::new(timeout, retries, region))
+}
 ```
 
 ## Possible Refactoring
 
-```ts
-interface RuntimeConfig {
-  timeoutMs(): number;
-  maxRetries(): number;
-  region(): Promise<string>;
+```rust
+trait RuntimeConfig {
+    fn timeout(&self) -> Duration;
+    fn max_retries(&self) -> u32;
+    async fn fetch_region(&self) -> Result<String, ConfigError>;
+}
+
+async fn connect(config: &impl RuntimeConfig) -> Result<Client, ConfigError> {
+    let region = config.fetch_region().await?;
+    Ok(Client::new(config.timeout(), config.max_retries(), region))
 }
 ```
 

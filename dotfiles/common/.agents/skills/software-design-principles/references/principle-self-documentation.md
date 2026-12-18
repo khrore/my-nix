@@ -34,17 +34,20 @@ Comments carry intent that names, types, structure, or tests should make visible
 
 ## Pressure Example
 
-```ts
+```rust
 // true means charge immediately, false means save as draft
-submitOrder(order, true);
+submit_order(order, true)?;
 ```
 
 ## Possible Refactoring
 
-```ts
-type SubmitMode = "charge-now" | "save-draft";
+```rust
+enum SubmitMode {
+    ChargeNow,
+    SaveDraft,
+}
 
-submitOrder(order, { mode: "charge-now" satisfies SubmitMode });
+submit_order(order, SubmitMode::ChargeNow)?;
 ```
 
 ## Tests

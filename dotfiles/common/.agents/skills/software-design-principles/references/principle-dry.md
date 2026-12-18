@@ -34,27 +34,27 @@ Change-prone knowledge is duplicated across code, tests, docs, config, CI, or ge
 
 ## Pressure Example
 
-```ts
-const SUPPORTED_FORMATS = ["csv", "json"];
+```rust
+const SUPPORTED_FORMATS: &[&str] = &["csv", "json"];
+const HELP: &str = "Formats: csv, json";
 
-function validateFormat(format: string) {
-  return format === "csv" || format === "json" || format === "xml";
+fn is_supported(format: &str) -> bool {
+    matches!(format, "csv" | "json" | "xml")
 }
-
-const helpText = "Formats: csv, json";
 ```
 
 ## Possible Refactoring
 
-```ts
-const SUPPORTED_FORMATS = ["csv", "json"] as const;
-type Format = typeof SUPPORTED_FORMATS[number];
+```rust
+const SUPPORTED_FORMATS: &[&str] = &["csv", "json"];
 
-function isFormat(value: string): value is Format {
-  return SUPPORTED_FORMATS.includes(value as Format);
+fn is_supported(format: &str) -> bool {
+    SUPPORTED_FORMATS.contains(&format)
 }
 
-const helpText = `Formats: ${SUPPORTED_FORMATS.join(", ")}`;
+fn help_text() -> String {
+    format!("Formats: {}", SUPPORTED_FORMATS.join(", "))
+}
 ```
 
 ## Tests

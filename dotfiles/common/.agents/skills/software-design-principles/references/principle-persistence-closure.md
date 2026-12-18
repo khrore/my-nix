@@ -34,22 +34,33 @@ Persisted state can be loaded without the dependent context needed to make it va
 
 ## Pressure Example
 
-```ts
-type SavedJob = { id: string; schedule: string };
+```rust
+struct SavedJob {
+    id: String,
+    schedule: String,
+}
 
-function loadJob(saved: SavedJob): Job {
-  return new Job(saved.id, saved.schedule, defaultRunner());
+fn load_job(saved: SavedJob) -> Job {
+    Job::new(saved.id, saved.schedule, Runner::default())
 }
 ```
 
 ## Possible Refactoring
 
-```ts
-type SavedJob = { id: string; schedule: string; runnerKind: RunnerKind; version: 1 };
+```rust
+struct SavedJob {
+    version: u32,
+    id: String,
+    schedule: String,
+    runner_kind: RunnerKind,
+}
 
-function loadJob(saved: SavedJob, runners: RunnerRegistry): Job {
-  const runner = runners.require(saved.runnerKind);
-  return new Job(saved.id, saved.schedule, runner);
+fn load_job(saved: SavedJob, runners: &RunnerRegistry) -> Result<Job, LoadError> {
+    if saved.version != 1 {
+        return Err(LoadError::UnsupportedVersion(saved.version));
+    }
+    let runner = runners.require(saved.runner_kind)?;
+    Ok(Job::new(saved.id, saved.schedule, runner))
 }
 ```
 

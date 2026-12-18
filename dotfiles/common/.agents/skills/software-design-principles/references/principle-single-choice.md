@@ -33,26 +33,36 @@ Supported modes, variants, providers, feature flags, or enum-like options are du
 
 ## Pressure Example
 
-```ts
-const cliProviders = ["openai", "local"];
-const docs = "providers: openai, local, mock";
+```rust
+const CLI_PROVIDERS: &[&str] = &["openai", "local"];
+const HELP: &str = "Providers: openai, local, mock";
 
-function createProvider(name: string) {
-  if (name === "openai") return new OpenAIProvider();
-  if (name === "anthropic") return new AnthropicProvider();
+fn create_provider(name: &str) -> Option<Provider> {
+    match name {
+        "openai" => Some(Provider::openai()),
+        "anthropic" => Some(Provider::anthropic()),
+        _ => None,
+    }
 }
 ```
 
 ## Possible Refactoring
 
-```ts
-const PROVIDERS = {
-  openai: () => new OpenAIProvider(),
-  local: () => new LocalProvider(),
-} as const;
+```rust
+const PROVIDERS: &[(&str, fn() -> Provider)] =
+    &[("openai", Provider::openai), ("local", Provider::local)];
 
-type ProviderName = keyof typeof PROVIDERS;
-const providerDocs = Object.keys(PROVIDERS).join(", ");
+fn create_provider(name: &str) -> Option<Provider> {
+    PROVIDERS
+        .iter()
+        .find(|(key, _)| *key == name)
+        .map(|(_, create)| create())
+}
+
+fn help_text() -> String {
+    let names: Vec<_> = PROVIDERS.iter().map(|(name, _)| *name).collect();
+    format!("Providers: {}", names.join(", "))
+}
 ```
 
 ## Tests
