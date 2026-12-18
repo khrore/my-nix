@@ -33,32 +33,39 @@ A callable looks like a read but mutates state, or looks like a command but hide
 
 ## Pressure Example
 
-```ts
-function getUser(id: UserId): User {
-  const user = db.users.find(id);
-  db.audit.write("read-user", id);
-  cache.set(id, user);
-  return user;
+```rust
+impl UserService {
+    fn get_user(&mut self, id: UserId) -> Option<User> {
+        let user = self.db.find(id)?;
+        self.audit.push(id);
+        self.cache.insert(id, user.clone());
+        Some(user)
+    }
 }
 ```
 
 ## Possible Refactoring
 
-```ts
-function findUser(id: UserId): User {
-  return db.users.find(id);
-}
+```rust
+impl UserService {
+    fn find_user(&self, id: UserId) -> Option<User> {
+        self.db.find(id)
+    }
 
-function recordUserRead(id: UserId) {
-  db.audit.write("read-user", id);
+    fn read_and_record_user(&mut self, id: UserId) -> Option<User> {
+        let user = self.find_user(id)?;
+        self.audit.push(id);
+        self.cache.insert(id, user.clone());
+        Some(user)
+    }
 }
 ```
 
 ## Tests
 
-- Calling `findUser` does not write audit or cache state.
-- Calling `recordUserRead` writes the expected audit event.
-- Combined flows call both operations explicitly.
+- Calling `find_user` does not write audit or cache state.
+- Calling `read_and_record_user` records the successful read and updates the cache.
+- A missing user returns `None` without either write.
 
 ## Misuse Signals
 

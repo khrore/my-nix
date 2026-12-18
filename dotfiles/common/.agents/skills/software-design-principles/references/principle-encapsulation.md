@@ -34,28 +34,38 @@ Callers depend on internal state, private paths, cache files, incidental default
 
 ## Pressure Example
 
-```ts
-class Cart {
-  items: CartItem[] = [];
-  total = 0;
+```rust
+pub struct Cart {
+    pub items: Vec<CartItem>,
+    pub total: Money,
 }
 
-cart.items.push(item);
-cart.total += item.price;
+fn add_to_cart(cart: &mut Cart, item: CartItem) {
+    cart.total += item.subtotal();
+    cart.items.push(item);
+}
 ```
 
 ## Possible Refactoring
 
-```ts
-class Cart {
-  private items: CartItem[] = [];
+```rust
+#[derive(Default)]
+pub struct Cart {
+    items: Vec<CartItem>,
+}
 
-  add(item: CartItem) {
-    if (item.quantity <= 0) throw new Error("quantity");
-    this.items.push(item);
-  }
+impl Cart {
+    pub fn add(&mut self, item: CartItem) -> Result<(), CartError> {
+        if item.quantity == 0 {
+            return Err(CartError::ZeroQuantity);
+        }
+        self.items.push(item);
+        Ok(())
+    }
 
-  total() { return this.items.reduce((sum, item) => sum + item.price, 0); }
+    pub fn total(&self) -> Money {
+        self.items.iter().map(CartItem::subtotal).sum()
+    }
 }
 ```
 

@@ -34,19 +34,25 @@ Code reaches through nested collaborators or skips layers, coupling callers to i
 
 ## Pressure Example
 
-```ts
-function canRetry(context: RequestContext) {
-  return context.http.client.config.retry.policy.maxAttempts > context.attempt;
+```rust
+fn can_retry(context: &RequestContext) -> bool {
+    context.attempt < context.http.client.config.retry.policy.max_attempts
 }
 ```
 
 ## Possible Refactoring
 
-```ts
-type RetryPolicy = { allows(attempt: number): boolean };
+Have the configuration owner supply a `RetryPolicy`. The caller only needs `policy.allows(attempt)`.
 
-function canRetry(policy: RetryPolicy, attempt: number) {
-  return policy.allows(attempt);
+```rust
+struct RetryPolicy {
+    max_attempts: u32,
+}
+
+impl RetryPolicy {
+    fn allows(&self, attempt: u32) -> bool {
+        attempt < self.max_attempts
+    }
 }
 ```
 

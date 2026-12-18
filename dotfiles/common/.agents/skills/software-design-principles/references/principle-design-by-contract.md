@@ -34,26 +34,24 @@ Inputs, outputs, invariants, side effects, or failure modes are implicit at a pu
 
 ## Pressure Example
 
-```ts
-async function createAccount(input: AccountInput) {
-  await audit.write("create-account");
-  return db.accounts.insert({ email: input.email.toLowerCase(), plan: input.plan });
+```rust
+fn create_account(store: &mut Store, input: AccountInput) -> Result<Account, Error> {
+    store.audit("create-account")?;
+    store.insert(input.email.to_lowercase(), input.plan)
 }
 ```
 
 ## Possible Refactoring
 
-```ts
-function parseAccount(input: AccountInput): AccountDraft {
-  if (!input.email.includes("@")) throw new ValidationError("email");
-  if (!PLANS.includes(input.plan)) throw new ValidationError("plan");
-  return { email: input.email.toLowerCase(), plan: input.plan };
-}
+`Email` validates and normalizes its input. `Plan` accepts only supported plans. Both implement `FromStr`.
 
-async function createAccount(input: AccountInput) {
-  const draft = parseAccount(input);
-  await audit.write("create-account");
-  return db.accounts.insert(draft);
+```rust
+fn create_account(store: &mut Store, input: AccountInput) -> Result<Account, Error> {
+    let email = input.email.parse::<Email>()?;
+    let plan = input.plan.parse::<Plan>()?;
+
+    store.audit("create-account")?;
+    store.insert(email, plan)
 }
 ```
 

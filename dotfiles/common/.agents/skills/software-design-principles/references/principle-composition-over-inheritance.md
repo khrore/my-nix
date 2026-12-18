@@ -34,39 +34,40 @@ Behavior reuse is hidden in parent classes, lifecycle hooks, or template chains 
 
 ## Pressure Example
 
-```ts
-abstract class Importer {
-  protected parse(raw: string): Row[] { return parseCsv(raw); }
-  protected validate(rows: Row[]) { /* shared mutable state */ }
-  abstract source(): Promise<string>;
+Here a default trait method plays the role of a base-class template. Each source must provide validation, and
+switching parsers means overriding the whole workflow.
 
-  async run() {
-    const rows = this.parse(await this.source());
-    this.validate(rows);
-    return rows;
-  }
+```rust
+trait Importer {
+    fn read(&mut self) -> Result<String, ImportError>;
+    fn validate(&self, rows: &[Row]) -> Result<(), ImportError>;
+
+    fn import(&mut self) -> Result<Vec<Row>, ImportError> {
+        let rows = parse_csv(&self.read()?)?;
+        self.validate(&rows)?;
+        Ok(rows)
+    }
 }
-
-class S3Importer extends Importer { source() { return s3.read("rows.csv"); } }
 ```
 
 ## Possible Refactoring
 
-```ts
-type Source = { read(): Promise<string> };
-type Parser = { parse(raw: string): Row[] };
-type Validator = { validate(rows: Row[]): void };
-
-async function importRows(source: Source, parser: Parser, validator: Validator) {
-  const rows = parser.parse(await source.read());
-  validator.validate(rows);
-  return rows;
+```rust
+fn import_rows(
+    source: impl std::io::Read,
+    parse: impl FnOnce(&str) -> Result<Vec<Row>, ImportError>,
+    validate: impl FnOnce(&[Row]) -> Result<(), ImportError>,
+) -> Result<Vec<Row>, ImportError> {
+    let raw = std::io::read_to_string(source)?;
+    let rows = parse(&raw)?;
+    validate(&rows)?;
+    Ok(rows)
 }
 ```
 
 ## Tests
 
-- Test `importRows` with fake source, parser, and validator.
+- Test `import_rows` with a byte slice and closures for parsing and validation.
 - Test each source adapter separately.
 - Verify adding a new source does not require changing parser or validator code.
 

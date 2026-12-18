@@ -35,42 +35,48 @@ A unit changes for unrelated reasons, new variants require central edits, or cal
 
 ## Pressure Example
 
-```ts
-type ReportJob = { kind: string; path: string };
-
-async function runReport(job: ReportJob) {
-  if (job.kind === "csv") {
-    const fs = new LocalFileSystem("/var/reports");
-    return fs.write(job.path, renderCsv(loadRows()));
-  }
-  if (job.kind === "pdf") {
-    const pdf = new PdfSdk(process.env.PDF_TOKEN);
-    return pdf.renderAndUpload(job.path, loadRows());
-  }
+```rust
+fn run_report(job: &ReportJob) -> Result<(), ReportError> {
+    let rows = load_rows()?;
+    match job.format {
+        Format::Csv => {
+            let store = LocalStore::new("/var/reports");
+            store.save(&job.path, &render_csv(&rows)?)
+        }
+        Format::Pdf => {
+            let pdf = PdfSdk::from_env()?;
+            pdf.render_and_upload(&job.path, &rows)
+        }
+    }
 }
 ```
 
 ## Possible Refactoring
 
-```ts
-interface ReportRenderer {
-  render(rows: Row[]): Promise<ReportBytes>;
+```rust
+trait ReportRenderer {
+    fn render(&self, rows: &[Row]) -> Result<Vec<u8>, ReportError>;
 }
 
-interface ReportStore {
-  save(path: string, bytes: ReportBytes): Promise<void>;
+trait ReportStore {
+    fn save(&self, path: &Path, bytes: &[u8]) -> Result<(), ReportError>;
 }
 
-async function runReport(job: ReportJob, renderer: ReportRenderer, store: ReportStore) {
-  const bytes = await renderer.render(loadRows());
-  await store.save(job.path, bytes);
+fn run_report(
+    path: &Path,
+    rows: &[Row],
+    renderer: &impl ReportRenderer,
+    store: &impl ReportStore,
+) -> Result<(), ReportError> {
+    let bytes = renderer.render(rows)?;
+    store.save(path, &bytes)
 }
 ```
 
 ## Tests
 
 - Contract test each renderer with the same rows and expected report metadata.
-- Verify `runReport` does not construct filesystem or SDK dependencies.
+- Verify `run_report` does not construct filesystem or SDK dependencies.
 - Add one selection test where outer assembly chooses the renderer.
 
 ## Misuse Signals

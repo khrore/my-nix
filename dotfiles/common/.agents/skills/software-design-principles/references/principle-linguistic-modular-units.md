@@ -33,19 +33,28 @@ Core behavior is hidden behind ad hoc structure instead of natural language or f
 
 ## Pressure Example
 
-```ts
-// utils.ts
-export function doStuff(input: any) { /* parses invoice, charges card, sends mail */ }
+```rust
+// utils.rs
+pub fn do_stuff(input: &str) -> Result<Receipt, Error> {
+    let invoice = parse_invoice(input)?;
+    let receipt = charge_card(&invoice)?;
+    send_mail(&receipt)?;
+    Ok(receipt)
+}
 ```
 
 ## Possible Refactoring
 
-```ts
-// invoice-parser.ts
-export function parseInvoice(input: RawInvoice): InvoiceDraft { /* ... */ }
+```rust
+// checkout.rs
+use crate::{invoice, mail, payment};
 
-// payment-service.ts
-export async function chargeInvoice(invoice: InvoiceDraft): Promise<Receipt> { /* ... */ }
+pub fn checkout(input: &str) -> Result<Receipt, Error> {
+    let invoice = invoice::parse(input)?;
+    let receipt = payment::charge(&invoice)?;
+    mail::send_receipt(&receipt)?;
+    Ok(receipt)
+}
 ```
 
 ## Tests

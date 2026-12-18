@@ -3,20 +3,26 @@ name: software-design-principles
 description: >-
   Apply language-agnostic design principles when planning or reviewing a
   refactor, API, module boundary, state model, or other concrete design decision.
-  Use when coupling, duplicated knowledge, unclear ownership, surprising
-  behavior, invalid states, or unstable contracts materially affect the task;
-  do not invoke for routine code changes without such a design pressure.
+  Use when speculative features, unnecessary complexity, coupling, duplicated
+  knowledge, unclear ownership, surprising behavior, invalid states, or unstable
+  contracts materially affect the task. Do not invoke for routine code changes
+  without such a design pressure.
 ---
 
 <!-- markdownlint-disable MD013 -->
 
 # Software Design Principles
 
-Use design principles as diagnostic lenses, not compliance rules. Start from the observed pressure and recommend the
-smallest change that reduces meaningful coupling, drift, surprise, invalid state, or maintenance cost.
+Use design principles as diagnostic lenses, not compliance rules. Start with two questions:
 
-Reference examples illustrate one possible refactoring in TypeScript-like notation. Preserve a simpler local design when
-it already addresses the pressure, and adapt any example to the language and repository conventions in front of you.
+1. **[YAGNI](references/principle-yagni.md): What can we leave out?** Ask which current requirement, contract, or
+   concrete risk justifies each proposed capability. Defer anything justified only by a possible future use.
+2. **[KISS](references/principle-kiss.md): Can the design be simpler?** Compare the proposal with a direct solution
+   that preserves the same contracts and safeguards. Keep extra layers only when they make the current work clearer
+   or safer.
+
+The examples use Rust and omit unrelated application types and helpers. Adapt them to the project's language and
+conventions. Keep a simpler local design when it already solves the problem.
 
 ## Choose the Relevant Lens
 
@@ -27,7 +33,6 @@ tradeoff.
 - Fragile inheritance or behavior reuse: [Composition Over Inheritance](references/principle-composition-over-inheritance.md)
 - Duplicated change-prone knowledge: [DRY](references/principle-dry.md) or
   [Single Choice](references/principle-single-choice.md)
-- Excess concepts or accidental complexity: [KISS](references/principle-kiss.md)
 - Excess knowledge of collaborators: [Law of Demeter](references/principle-law-of-demeter.md)
 - Unclear inputs, outputs, invariants, or failure behavior:
   [Design by Contract](references/principle-design-by-contract.md)

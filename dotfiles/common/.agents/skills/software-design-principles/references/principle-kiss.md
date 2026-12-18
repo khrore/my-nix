@@ -34,30 +34,31 @@ The implementation is harder to inspect, debug, or repair than the requirement j
 
 ## Pressure Example
 
-```ts
-const pipeline = createPipeline()
-  .use(resolveModeFromEnv())
-  .use(registerDefaultTransforms())
-  .use(dynamicStepLoader("./steps"));
+The only requirement is to parse a finite number.
 
-export const result = pipeline.execute({ value: "42" });
+```rust
+fn parse_value(input: &str) -> Result<f64, &'static str> {
+    Pipeline::from_env()?
+        .with_default_transforms()
+        .load_steps("./steps")?
+        .run(input)
+}
 ```
 
 ## Possible Refactoring
 
-```ts
-function normalizeValue(input: string): number {
-  const value = Number(input);
-  if (!Number.isFinite(value)) throw new Error("value must be numeric");
-  return value;
+```rust
+fn parse_value(input: &str) -> Result<f64, &'static str> {
+    match input.trim().parse::<f64>() {
+        Ok(value) if value.is_finite() => Ok(value),
+        _ => Err("expected a finite number"),
+    }
 }
-
-export const result = normalizeValue("42");
 ```
 
 ## Tests
 
-- Test the direct function for valid and invalid input.
+- Accept `"42"` and reject malformed input, `NaN`, and infinity.
 - Verify removed layers had no behavior that needs replacement.
 - Add a regression test for the actual requirement, not the old mechanism.
 
