@@ -23,7 +23,6 @@ let
       # Desktop tools
       brightnessctl
       playerctl
-      libsForQt5.qt5ct
       libsForQt5.qtwayland
       libxkbcommon
       rofimoji

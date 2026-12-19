@@ -13,13 +13,9 @@ let
     with pkgs-unstable;
     lib.optionals (mylib.isLinux system && isDisplay) [
       # Wayland/Hyprland tools (Linux only)
-      waybar
-      dunst
       rofi
       wlogout
-      hyprlock
       hyprpaper
-      hypridle
       hyprpicker
       hyprshot
       clipse

@@ -26,14 +26,10 @@ let
       # Graphical session packages
       alacritty
       fastfetch
-      fcitx5
-      fcitx5-gtk
-      libsForQt5.fcitx5-qt
       gum
       gpu-screen-recorder
       grim
       hyprsunset
-      mako
       mise
       pamixer
       polkit_gnome
@@ -41,18 +37,12 @@ let
       signal-desktop
       slurp
       swaybg
-      swayosd
-      uwsm
-      walker
       wiremix
-      xdg-terminal-exec
       fileManager
       v4l-utils
       catppuccin-cursors.mochaDark
 
       # Tools referenced by session bindings and helpers
-      dconf
-      qt6Packages.qt6ct
       netcat-openbsd
       pywalfox-native
       pam_u2f
@@ -61,6 +51,33 @@ let
 in
 {
   home.packages = sessionPkgs;
+
+  services = lib.mkIf isLinuxDesktop {
+    walker = {
+      enable = true;
+      package = pkgs-unstable.walker;
+      systemd.enable = true;
+    };
+    swayosd = {
+      enable = true;
+      package = pkgs-unstable.swayosd;
+    };
+    mako = {
+      enable = true;
+      package = pkgs-unstable.mako;
+    };
+  };
+
+  systemd.user.services = lib.mkIf isLinuxDesktop {
+    # Order startup without Requires: Walker reconnects when NixOS restarts Elephant.
+    walker.Unit = {
+      After = [
+        "graphical-session.target"
+        "elephant.service"
+      ];
+      PartOf = [ "graphical-session.target" ];
+    };
+  };
 
   # Publish a dark fallback even before the first desktop palette is selected.
   dconf.settings = lib.mkIf isLinuxDesktop {
