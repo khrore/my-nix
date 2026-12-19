@@ -18,7 +18,7 @@ require(root .. "/default/hypr/autostart.lua")
 require(root .. "/current/theme/hyprland.lua")
 
 -- Personal settings win over defaults and the selected theme.
-for _, module in ipairs({ "monitors", "input", "bindings", "looknfeel", "autostart" }) do
+for _, module in ipairs({ "monitors", "input", "bindings", "looknfeel" }) do
 	require(config .. "/hypr/" .. module .. ".lua")
 end
 -- Capture final themed/personal values for the gap toggle. Reload resets this state.
