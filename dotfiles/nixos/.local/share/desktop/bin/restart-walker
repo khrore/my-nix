@@ -1,22 +1,8 @@
 #!/bin/bash
 
-restart_services() {
-  if systemctl --user is-enabled elephant.service &>/dev/null; then
-    systemctl --user restart elephant.service
-  fi
-
-  if systemctl --user is-enabled app-walker@autostart.service &>/dev/null; then
-    systemctl --user restart app-walker@autostart.service
-  else
-    restart-app walker --gapplication-service
-  fi
-}
-
 if (( EUID == 0 )); then
   SCRIPT_OWNER=$(stat -c '%U' "$0")
-  USER_UID=$(id -u "$SCRIPT_OWNER")
-  systemd-run --uid="$SCRIPT_OWNER" --setenv=XDG_RUNTIME_DIR="/run/user/$USER_UID" \
-    bash -c "$(declare -f restart_services); restart_services"
-else
-  restart_services
+  exec systemctl --user --machine="$SCRIPT_OWNER@.host" restart elephant.service walker.service
 fi
+
+exec systemctl --user restart elephant.service walker.service

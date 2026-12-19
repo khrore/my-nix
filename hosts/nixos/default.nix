@@ -9,6 +9,12 @@
     ./zapret.nix
   ];
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+  services.blueman.enable = true;
+
   programs.appimage = {
     enable = true;
     binfmt = true;
