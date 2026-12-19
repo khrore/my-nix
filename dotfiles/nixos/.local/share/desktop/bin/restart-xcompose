@@ -1,5 +1,3 @@
 #!/bin/bash
 
-# Restart the XCompose input method service (fcitx5) to apply new compose key settings.
-
-restart-app fcitx5 --disable notificationitem
+exec systemctl --user restart app-org.fcitx.Fcitx5@autostart.service

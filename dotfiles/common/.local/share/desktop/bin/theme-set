@@ -93,10 +93,10 @@ if [[ $PLATFORM == Darwin ]]; then
   apply theme-bg-next
 else
   apply restart-hyprctl
-  if pgrep -u "$(id -u)" -f '(^|/)waybar([[:space:]]|$)' >/dev/null; then
-    apply restart-waybar
-  fi
-  for command in theme-bg-next restart-walker restart-swayosd restart-mako theme-set-gnome theme-set-browser theme-set-telegram theme-set-throne theme-set-vscode theme-set-obsidian; do
+  apply theme-bg-next
+  # The theme menu runs inside Elephant; restarting it would interrupt this switch.
+  apply systemctl --user try-reload-or-restart waybar.service walker.service swayosd.service
+  for command in restart-mako theme-set-gnome theme-set-browser theme-set-telegram theme-set-throne theme-set-vscode theme-set-obsidian; do
     apply "$command"
   done
   # Optional hardware integration is not installed on every host.

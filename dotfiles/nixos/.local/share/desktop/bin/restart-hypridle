@@ -1,5 +1,3 @@
 #!/bin/bash
 
-# Restart the hypridle service (used for idle detection and auto-lock).
-
-restart-app hypridle
+exec systemctl --user restart hypridle.service
