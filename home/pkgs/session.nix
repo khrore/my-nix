@@ -25,7 +25,6 @@ let
     lib.optionals isLinuxDesktop [
       # Graphical session packages
       alacritty
-      elephant
       fastfetch
       fcitx5
       fcitx5-gtk
