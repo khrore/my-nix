@@ -41,6 +41,7 @@
   hardware = {
     cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     graphics.enable = true;
+    steam-hardware.enable = true;
     nvidia = {
       modesetting.enable = true;
       powerManagement.enable = true;
