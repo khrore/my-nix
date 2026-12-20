@@ -53,6 +53,11 @@ hl.bind(
 -- Toggles
 hl.bind("SUPER + CTRL + I", hl.dsp.exec_cmd("toggle-idle"), { description = "Toggle locking on idle" })
 hl.bind("SUPER + CTRL + N", hl.dsp.exec_cmd("toggle-nightlight"), { description = "Toggle nightlight" })
+hl.bind(
+	"SUPER + CTRL + SHIFT + H",
+	hl.dsp.exec_cmd("hyprland-eval 'desktop.toggle_hdr()'"),
+	{ description = "Toggle desktop HDR" }
+)
 
 -- Control Apple Display brightness
 hl.bind(

@@ -45,8 +45,7 @@ local function copy(source)
 	return target
 end
 
--- Register personal monitor rules through this helper so runtime scaling can copy
--- a fallback/description rule without losing its HDR, VRR, mirror or other options.
+-- Keep the full rule so changing one display setting doesn't reset the others.
 function desktop.monitor(spec)
 	local merged = copy(desktop.monitor_rules[spec.output] or {})
 	for key, value in pairs(spec) do
@@ -56,7 +55,7 @@ function desktop.monitor(spec)
 	hl.monitor(spec)
 end
 
-function desktop.cycle_scale()
+local function active_monitor_spec()
 	local monitor = hl.get_active_monitor()
 	assert(monitor, "No active monitor")
 	local original = desktop.monitor_rules[monitor.name]
@@ -74,17 +73,50 @@ function desktop.cycle_scale()
 	spec.position = string.format("%dx%d", monitor.x, monitor.y)
 	spec.transform = monitor.transform
 	spec.cm = spec.cm or monitor.cm
-	local scales = { [10] = 1.6, [16] = 2, [20] = 3 }
 	spec.scale = monitor.scale
+	return spec, monitor
+end
+
+function desktop.toggle_hdr()
+	local spec, monitor = active_monitor_spec()
+	if spec.supports_hdr == -1 or not monitor.hardware_details.hdr then
+		hl.exec_cmd("notify-send 'HDR unavailable on this display'")
+		return
+	end
+	local enable = spec.cm ~= "hdr" and spec.cm ~= "hdredid"
+	spec.cm = enable and "hdr" or "srgb"
+	desktop.monitor(spec)
+	hl.exec_scheduled_prop_refresh_immediately()
+	hl.exec_cmd(enable and "notify-send 'Desktop HDR on'" or "notify-send 'Desktop HDR off'")
+end
+
+function desktop.set_sdr_white(output, nits)
+	local spec, monitor = active_monitor_spec()
+	assert(monitor.name == output and (monitor.cm == "hdr" or monitor.cm == "hdredid"), "HDR display changed")
+	spec.sdr_max_luminance = nits
+	desktop.monitor(spec)
+	hl.exec_scheduled_prop_refresh_immediately()
+end
+
+-- A session-only trial: not every game's buffer can bypass HDR composition.
+function desktop.toggle_game_scanout()
+	local enable = hl.get_config("render.direct_scanout") == 0
+	hl.config({ render = { direct_scanout = enable and 2 or 0 } })
+	hl.exec_cmd(enable and "notify-send 'Game-only direct scanout enabled'" or "notify-send 'Direct scanout off'")
+end
+
+function desktop.cycle_scale()
+	local spec = active_monitor_spec()
+	local scales = { [100] = 1.25, [125] = 1.5, [150] = 2 }
 	desktop.scale_previous = copy(spec)
-	spec.scale = scales[math.floor(monitor.scale * 10 + 0.5)] or 1
+	spec.scale = scales[math.floor(spec.scale * 100 + 0.5)] or 1
 	local old_notification = hl.get_config("misc.disable_scale_notification")
 	hl.config({ misc = { disable_scale_notification = true } })
 	local ok, err = pcall(function()
 		hl.monitor(spec)
 		hl.exec_scheduled_prop_refresh_immediately()
 		desktop.scale_target = spec.scale
-		desktop.scale_monitor = monitor.name
+		desktop.scale_monitor = spec.output
 	end)
 	hl.config({ misc = { disable_scale_notification = old_notification } })
 	assert(ok, err)

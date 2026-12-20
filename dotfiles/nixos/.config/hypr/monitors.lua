@@ -9,8 +9,11 @@ desktop.monitor({
 	mode = "3840x2160@120",
 	position = "auto",
 	scale = 1.5,
-	-- Keep the desktop in SDR and let Hyprland switch for fullscreen HDR content.
 	bitdepth = 10,
+	cm = "hdr",
+	sdrbrightness = 1.0,
+	sdr_max_luminance = 203,
+	sdrsaturation = 1.0,
 	vrr = 2, -- Fullscreen only, when supported by the link.
 })
 

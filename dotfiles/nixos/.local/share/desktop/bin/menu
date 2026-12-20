@@ -137,7 +137,7 @@ show_share_menu() {
 }
 
 show_toggle_menu() {
-  case $(menu "Toggle" "󱄄  Screensaver\n󰔎  Nightlight\n󱫖  Idle Lock\n󰍜  Top Bar\n󱂬  Workspace Layout\n  Window Gaps\n  1-Window Ratio\n󰍹  Display Scaling") in
+  case $(menu "Toggle" "󱄄  Screensaver\n󰔎  Nightlight\n󱫖  Idle Lock\n󰍜  Top Bar\n󱂬  Workspace Layout\n  Window Gaps\n  1-Window Ratio\n󰍹  Display Scaling\n󰍹  Desktop HDR\n󰊗  Game Direct Scanout") in
 
   *Screensaver*) toggle-screensaver ;;
   *Nightlight*) toggle-nightlight ;;
@@ -147,6 +147,8 @@ show_toggle_menu() {
   *Ratio*) hyprland-window-single-square-aspect-toggle ;;
   *Gaps*) hyprland-window-gaps-toggle ;;
   *Scaling*) hyprland-monitor-scaling-cycle ;;
+  *HDR*) hyprland-eval 'desktop.toggle_hdr()' ;;
+  *Scanout*) hyprland-eval 'desktop.toggle_game_scanout()' ;;
   *) back_to show_trigger_menu ;;
   esac
 }

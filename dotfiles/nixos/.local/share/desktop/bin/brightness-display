@@ -1,21 +1,61 @@
-#!/bin/bash
-
-# Adjust brightness on the most likely display device.
-# Usage: brightness-display <step>
+#!/usr/bin/env bash
+set -euo pipefail
 
 step="${1:-+5%}"
+case "$step" in
+  +*%) delta=${step%\%} ;;
+  *%-) delta=-${step%\%-} ;;
+  *) exit 2 ;;
+esac
+[[ $delta =~ ^[+-][1-9][0-9]?$ ]] || exit 2
 
-# Start with the first possible output, then refine to the most likely given an order heuristic.
-device="$(ls -1 /sys/class/backlight 2>/dev/null | head -n1)"
-for candidate in amdgpu_bl* intel_backlight acpi_video*; do
-  if [[ -e /sys/class/backlight/$candidate ]]; then
-    device="$candidate"
-    break
-  fi
-done
+read -r output preset white < <(hyprctl -j monitors | jq -er '
+  .[] | select(.focused) | [.name, .colorManagementPreset, .sdrMaxLuminance] | @tsv')
+[[ $output =~ ^[a-zA-Z0-9._-]+$ ]] || exit 1
 
-# Set the actual brightness of the display device.
-brightnessctl -d "$device" set "$step" >/dev/null
+if [[ $preset == hdr || $preset == hdredid ]]; then
+  # Map 0–100% to 50–250 nits of SDR white, leaving native HDR highlights alone.
+  white=$((white + delta * 2))
+  white=$((white < 50 ? 50 : white > 250 ? 250 : white))
+  hyprland-eval "desktop.set_sdr_white('$output', $white)"
+  swayosd-brightness "$(((white - 50) / 2))" "$white nits" "$output"
+  exit
+fi
 
-# Use SwayOSD to display the new brightness setting.
-swayosd-brightness "$(brightnessctl -d "$device" -m | cut -d',' -f4 | tr -d '%')"
+if [[ $output == eDP-* || $output == LVDS-* || $output == DSI-* ]]; then
+  percent=$(brightnessctl -c backlight -m set "$step" | cut -d, -f4)
+  swayosd-brightness "${percent%\%}" "$percent" "$output"
+  exit
+fi
+
+# Address only the focused external connector. Never fall back to DDC display 1.
+connectors=(/sys/class/drm/card*-"$output"/ddc)
+if ((${#connectors[@]} != 1)) || [[ ! -L ${connectors[0]} ]]; then
+  notify-send "No unique DDC bus for $output"
+  exit 1
+fi
+bus=$(readlink -f "${connectors[0]}")
+[[ $bus =~ /i2c-([0-9]+)$ ]] || exit 1
+ddc=(ddcutil --bus "${BASH_REMATCH[1]}")
+
+# Drop repeated keypresses while the monitor is processing a DDC transaction.
+exec 9>"$XDG_RUNTIME_DIR/brightness-$output.lock"
+flock -n 9 || exit 0
+if ! result=$("${ddc[@]}" --terse getvcp 10) || [[ ! $result =~ ^VCP\ 10\ C[[:space:]]+([0-9]+)[[:space:]]+([1-9][0-9]*)$ ]]; then
+  notify-send "Brightness unavailable on $output" "Check that DDC/CI is enabled in the monitor menu."
+  exit 1
+fi
+current=$((10#${BASH_REMATCH[1]}))
+max=${BASH_REMATCH[2]}
+change=$((delta * max / 100))
+if ((change == 0)); then
+  change=$((delta > 0 ? 1 : -1))
+fi
+value=$((current + change))
+value=$((value < 0 ? 0 : value > max ? max : value))
+if ! "${ddc[@]}" setvcp 10 "$value"; then
+  notify-send "Could not set brightness on $output"
+  exit 1
+fi
+percent=$((value * 100 / max))
+swayosd-brightness "$percent" "$percent%" "$output"
