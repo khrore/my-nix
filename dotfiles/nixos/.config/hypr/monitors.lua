@@ -3,6 +3,17 @@
 -- Toolkit scaling belongs in ~/.config/uwsm/env and takes effect at the next login.
 desktop.monitor({ output = "", mode = "highrr", position = "auto", scale = 1 })
 
+-- highrr picks 1440p at 144 Hz over HDMI. Keep the same workspace size at native 4K.
+desktop.monitor({
+	output = "desc:Acer Technologies XV275K V 94320349C2X00",
+	mode = "3840x2160@120",
+	position = "auto",
+	scale = 1.5,
+	-- Keep the desktop in SDR and let Hyprland switch for fullscreen HDR content.
+	bitdepth = 10,
+	vrr = 2, -- Fullscreen only, when supported by the link.
+})
+
 -- Avoid NVIDIA HDR modeset failures and a magnified/frozen image on Hyprland 0.57.
 -- https://github.com/hyprwm/Hyprland/discussions/16720
 desktop.monitor({
