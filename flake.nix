@@ -6,6 +6,8 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    # Track the kernel separately so 7.3.10 doesn't require a desktop-wide update.
+    nixpkgs-kernel.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # nix-darwin for macOS
     darwin = {
@@ -110,6 +112,7 @@
             isDisplay
             ;
           pkgs-unstable = mkPkgsUnstable system;
+          pkgs-kernel = mkPkgsFor inputs.nixpkgs-kernel system;
         };
 
       mkNixosConfiguration =
