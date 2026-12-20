@@ -1,7 +1,10 @@
-{ pkgs-unstable, ... }:
+{ osConfig, pkgs-unstable, ... }:
+let
+  hasAmdGpu = builtins.elem "amdgpu" (osConfig.services.xserver.videoDrivers or [ ]);
+in
 {
   home.packages = with pkgs-unstable; [
-    btop
+    (if hasAmdGpu then btop-rocm else btop)
     yazi
     neovim
     zellij
