@@ -61,7 +61,6 @@
       repoRoot = ./.;
       nixpkgsConfig = {
         allowUnfree = true;
-        nvidia.acceptLicense = true;
       };
 
       mkPkgsFor =
@@ -82,8 +81,6 @@
       terminalEditor = "nvim";
       shell = "zsh";
 
-      configurationLimit = 10;
-
       #################################################################
 
       # Common special args factory
@@ -92,7 +89,6 @@
           hostName,
           username,
           system,
-          isCuda,
           isDisplay,
         }:
         {
@@ -103,12 +99,10 @@
             inputs
             terminalEditor
             stateVersion
-            configurationLimit
             shell
             mylib
             nixpkgsConfig
             hostName
-            isCuda
             isDisplay
             ;
           pkgs-unstable = mkPkgsUnstable system;
@@ -130,7 +124,6 @@
             inherit (host)
               username
               system
-              isCuda
               isDisplay
               ;
           };
@@ -151,7 +144,6 @@
             inherit (host)
               username
               system
-              isCuda
               isDisplay
               ;
           };
@@ -164,7 +156,6 @@
           username = "khrore";
           path = ./hosts/nixos;
           modules = [ inputs.disko.nixosModules.disko ];
-          isCuda = true;
           isDisplay = true;
         };
 
@@ -174,7 +165,6 @@
           username = "khrore";
           path = ./hosts/vlinix;
           modules = [ ];
-          isCuda = false;
           isDisplay = false;
         };
 
@@ -184,7 +174,6 @@
           username = "khrore";
           path = ./hosts/macix;
           modules = [ ];
-          isCuda = false;
           isDisplay = true;
         };
       };
