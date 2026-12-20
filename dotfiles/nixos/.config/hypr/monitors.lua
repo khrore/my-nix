@@ -12,7 +12,7 @@ desktop.monitor({
 	bitdepth = 10,
 	cm = "hdr",
 	sdrbrightness = 1.0,
-	sdr_max_luminance = 203,
+	sdr_max_luminance = 417,
 	sdrsaturation = 1.0,
 	vrr = 2, -- Fullscreen only, when supported by the link.
 })
