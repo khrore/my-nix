@@ -67,7 +67,9 @@ Before implementing general-purpose functionality, check existing project depend
 - Add code comments only to explain non-obvious reasons and constraints.
 - **Diagrams as Code.** Use text-based diagrams in explanations and documentation when they improve understanding over prose alone. Prefer Mermaid unless the project specifies another format. Keep diagrams focused and derive them from authoritative sources where practical.
 
-## Git Commits
+## Git
+
+Work on the current branch. Do not create a new branch unless the user explicitly asks for one.
 
 Use the human Git identity of the user you are working with as the committer and as the author of newly authored work. If their Git name or email is missing or unclear, ask which identity to use before committing.
 
