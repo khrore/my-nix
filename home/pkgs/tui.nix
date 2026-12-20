@@ -1,27 +1,7 @@
+{ pkgs-unstable, ... }:
 {
-  lib,
-  pkgs-unstable,
-  mylib,
-  system,
-  isCuda,
-  ...
-}:
-let
-  # CUDA-specific terminal tools
-  nvidiaPackages =
-    with pkgs-unstable;
-    lib.optionals (mylib.isLinux system && isCuda) [
-      btop-cuda
-      gpustat
-    ];
-
-  noGpu =
-    with pkgs-unstable;
-    lib.optionals (!isCuda) [
-      btop
-    ];
-
-  shared = with pkgs-unstable; [
+  home.packages = with pkgs-unstable; [
+    btop
     yazi
     neovim
     zellij
@@ -33,7 +13,4 @@ let
     ncdu
     bitwarden-cli
   ];
-in
-{
-  home.packages = shared ++ noGpu ++ nvidiaPackages;
 }
