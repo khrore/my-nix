@@ -1,6 +1,9 @@
 -- Edit monitor rules here. desktop.monitor preserves their options when cycling scale.
 -- Inspect available outputs with: hyprctl monitors
 -- Toolkit scaling belongs in ~/.config/uwsm/env and takes effect at the next login.
+
+-- Use the desktop preset unless a fullscreen app requests HDR.
+hl.config({ render = { cm_enabled = true, cm_auto_hdr = 1 } })
 desktop.monitor({ output = "", mode = "highrr", position = "auto", scale = 1 })
 
 -- highrr picks 1440p at 144 Hz over HDMI. Keep the same workspace size at native 4K.
@@ -10,7 +13,7 @@ desktop.monitor({
 	position = "auto",
 	scale = 1.5,
 	bitdepth = 10,
-	cm = "hdr",
+	cm = "srgb",
 	sdrbrightness = 1.0,
 	sdr_max_luminance = 417,
 	sdrsaturation = 1.0,

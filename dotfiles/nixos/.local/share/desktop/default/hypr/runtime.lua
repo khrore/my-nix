@@ -87,7 +87,7 @@ function desktop.toggle_hdr()
 	spec.cm = enable and "hdr" or "srgb"
 	desktop.monitor(spec)
 	hl.exec_scheduled_prop_refresh_immediately()
-	hl.exec_cmd(enable and "notify-send 'Desktop HDR on'" or "notify-send 'Desktop HDR off'")
+	hl.exec_cmd(enable and "notify-send 'HDR: always on'" or "notify-send 'HDR: automatic (fullscreen)'")
 end
 
 function desktop.set_sdr_white(output, nits)
