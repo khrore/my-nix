@@ -60,6 +60,10 @@ let
       dbeaver-bin
       bruno
       plantuml
+
+      sioyek
+      thunderbird
+      libreoffice
     ];
 in
 {

@@ -15,6 +15,7 @@
     ./nixpkgs-config.nix
     ./streaming.nix
     ./zapret.nix
+    ./gaming.nix
   ];
 
   # Leave room for the next kernel and initrd on the 256 MiB EFI partition.
