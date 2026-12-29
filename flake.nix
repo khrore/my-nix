@@ -30,6 +30,11 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    learnharness = {
+      url = "github:khrore/learnharness-flake";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
 
     delta = {

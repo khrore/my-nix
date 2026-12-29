@@ -50,6 +50,7 @@ let
 
       # Applications
       obsidian
+      inputs.learnharness.packages.${system}.default
       spotify
       mpv-unwrapped
       mupdf

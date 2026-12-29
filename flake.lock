@@ -138,6 +138,26 @@
         "type": "github"
       }
     },
+    "learnharness": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798545994,
+        "narHash": "sha256-UNtl1lWVbPN9c7fQlRVWxdFhYv80T91SFKhjniETW3s=",
+        "owner": "khrore",
+        "repo": "learnharness-flake",
+        "rev": "0197d038fb5f4002a14968e0a8c898231f0c7100",
+        "type": "github"
+      },
+      "original": {
+        "owner": "khrore",
+        "repo": "learnharness-flake",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1772773019,
@@ -226,6 +246,7 @@
         "delta": "delta",
         "disko": "disko",
         "home-manager": "home-manager",
+        "learnharness": "learnharness",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-kernel": "nixpkgs-kernel",
